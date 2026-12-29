@@ -1,0 +1,178 @@
+{
+  "activationController": {
+    "ActivationController": "function",
+    "CLOSED_SEQUENCE_DOUBLE_MS": "value"
+  },
+  "appActions": {
+    "activateApp": "function",
+    "openNewAppWindow": "function",
+    "launchDroppedApp": "function",
+    "getAppWindows": "function",
+    "cancelAppDrops": "function"
+  },
+  "appCatalog": {
+    "getAppCatalog": "value",
+    "watchAppCatalog": "function",
+    "releaseAppCatalog": "function"
+  },
+  "appContextMenu": {
+    "AppContextMenuController": "function"
+  },
+  "appGrid": {
+    "AppGrid": "function"
+  },
+  "appIcons": {
+    "createAppIcon": "function",
+    "retargetAppIcon": "function",
+    "windowFocusIconName": "value",
+    "releaseIconTheme": "function"
+  },
+  "appSearch": {
+    "forgetDirectMatches": "function",
+    "normalize": "value",
+    "normalizeSearchPhrase": "value",
+    "prepareAppSearchQuery": "function",
+    "findAppMatches": "function",
+    "singleLine": "value",
+    "buildAppSearchMetadata": "value"
+  },
+  "appUsage": {
+    "recordAppUsage": "function",
+    "appUsageBonus": "function",
+    "syncAppUsage": "function",
+    "releaseAppUsage": "function",
+    "usageNow": "value",
+    "weakMatchUsageBonus": "value"
+  },
+  "constants": {
+    "px": "function",
+    "nameFromLabel": "function",
+    "announce": "function",
+    "ANIMATION_TIME": "value",
+    "animationTime": "function",
+    "MOTION": "value",
+    "preferences": "value",
+    "SEARCH_ENGINES": "value",
+    "configure": "function",
+    "ease": "function",
+    "manageMenuAnimations": "function",
+    "initTranslations": "function",
+    "translate": "function",
+    "isDebugEnabled": "function",
+    "setDebugEnabled": "function",
+    "debugLog": "function"
+  },
+  "extension": {
+    "init": "function",
+    "enable": "function",
+    "disable": "function"
+  },
+  "lifecycle": {
+    "removeSource": "function",
+    "removeLater": "function",
+    "disconnect": "function",
+    "destroy": "function",
+    "removeTransitions": "function",
+    "showsOnWorkspace": "function"
+  },
+  "overview": {
+    "Overview": "function",
+    "ANIMATION_TIME": "value"
+  },
+  "overviewBackdrop": {
+    "OverviewBackdrop": "function"
+  },
+  "overviewBridge": {
+    "OverviewBridge": "function"
+  },
+  "overviewKeyboard": {
+    "OverviewKeyboard": "function"
+  },
+  "overviewScene": {
+    "OverviewScene": "function",
+    "STARTUP_DELAY": "value",
+    "REBUILD_DELAY": "value"
+  },
+  "panelBridge": {
+    "PanelBridge": "function"
+  },
+  "panelLauncher": {
+    "PanelLauncherController": "function"
+  },
+  "searchActions": {
+    "looksLikeExplicitUri": "value",
+    "getWebUri": "value",
+    "launchUri": "value",
+    "copyText": "value",
+    "contentTypeReader": "value",
+    "openWithEntries": "value",
+    "localContextItems": "value"
+  },
+  "searchCalculator": {
+    "prepareCalculatorExpression": "value",
+    "isMathExpression": "value",
+    "evaluateMathExpression": "value"
+  },
+  "searchFiles": {
+    "prepareFileSearchQuery": "value",
+    "searchParentWords": "value",
+    "scoreFileWithParent": "value",
+    "scoreFileName": "value",
+    "getFileSearchLimits": "value",
+    "scoreFileCandidate": "value",
+    "compareFileCandidates": "value",
+    "COMMON_FILE_EXTENSIONS": "value"
+  },
+  "searchPlaces": {
+    "themedIcon": "value",
+    "fileTypeIcon": "value",
+    "buildPlaceCatalog": "value",
+    "findPlaceMatches": "function"
+  },
+  "searchResults": {
+    "SearchResults": "function"
+  },
+  "theme": {
+    "initialize": "function",
+    "bind": "function",
+    "bindMenuRow": "function",
+    "bindMenuSeparator": "function",
+    "bindScrollBar": "function",
+    "refresh": "function",
+    "backdropDim": "function",
+    "watchDarkness": "function",
+    "release": "function",
+    "ensureStyles": "function",
+    "addShadow": "function",
+    "addMenuShadow": "function"
+  },
+  "windowClone": {
+    "WindowClone": "function",
+    "WindowPositionFlags": "value",
+    "syncPrivacy": "function",
+    "makeOverviewDraggable": "function"
+  },
+  "windowContextMenu": {
+    "WindowContextMenu": "function",
+    "isContextMenuOpen": "function",
+    "closeContextMenu": "function",
+    "openWindowMenu": "function"
+  },
+  "windowOverlay": {
+    "WindowOverlay": "function"
+  },
+  "workspace": {
+    "Workspace": "function",
+    "WindowPositionFlags": "value",
+    "WorkspaceMonitor": "function"
+  },
+  "workspaceSwipe": {
+    "WorkspaceSwipe": "function"
+  },
+  "workspacesView": {
+    "WorkspacesView": "function",
+    "WORKSPACE_SWITCH_TIME": "value",
+    "SwipeScrollDirection": "value",
+    "SwipeScrollResult": "value"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.build*/
+.build.lock
+.typecheck/
+releases/
+__pycache__/
+*.py[cod]
+# Raw measurements and other files of one computer; not published.
+local/

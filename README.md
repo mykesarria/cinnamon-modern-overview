@@ -1,39 +1,66 @@
-# Cinnamon Modern Overview — proposal package
+# Modern Overview
 
-This archive is a submission-ready package for presenting a working proof of concept to the Linux Mint/Cinnamon community.
+Replaces Cinnamon's Overview with one place to see your windows, open applications and search. For Cinnamon 6.6 and 6.8, on X11 and Wayland, in English, Arabic, French, German, Portuguese and Spanish.
 
-The proposal evolves Cinnamon's existing Overview into a unified native hub for:
+![Windows view](assets/spices/screenshot.png)
 
-- window switching and workspace management;
-- application launching;
-- application, file, web and calculator search;
-- keyboard and mouse navigation;
-- window drag-and-drop between workspaces;
-- native-style workspace swipe;
-- panel-as-dock behavior while the Overview is open.
+- [How to use it](assets/spices/README.md): views, keyboard, privacy.
+- [Settings](docs/SETTINGS.md): what each option does, its range and default, and known limits.
+- [Changes](CHANGELOG.md)
 
-## Start here
+The project began as work to improve Cinnamon's own Overview and later became an extension. That is why seven modules still contain code adapted from it (see [License](#license)).
 
-1. Read `proposal/SUBMISSION_GUIDE.md`.
-2. Copy the English text from `proposal/GITHUB_IDEA_EN.md` into the **Ideas** category of Linux Mint GitHub Discussions.
-3. Upload the first three images from `screenshots/` directly into the post so they render inline.
-4. Attach this archive as the technical proof of concept.
-5. Use `proposal/COMMUNITY_DISCUSSION_EN.md` for a more conversational follow-up discussion.
+## Install
 
-Portuguese versions are included for review and adaptation.
+The extension is [in review for Cinnamon Spices](https://github.com/linuxmint/cinnamon-spices-extensions/pull/1312). Until it is there, install it from this repository:
 
-## Prototype status
+```bash
+bash install.sh
+```
 
-- Tested in a real Cinnamon 6.6.7 X11 session.
-- Based on Cinnamon core JavaScript files, licensed under GPL-2.0-or-later.
-- Includes a cumulative patch, patched files, test scripts and validation output.
-- This is a proof of concept, not a merge-ready pull request.
-- Rebase, coding-style review, accessibility review, Wayland testing and broader hardware/theme testing are still required.
+Then enable **Modern Overview** in System Settings → Extensions. The installation is per user; nothing under `/usr/share/cinnamon` is changed. After an update, log out and in so Cinnamon loads the new modules. `bash uninstall.sh` removes the extension and its usage history, and keeps your settings.
 
-## Archive structure
+With the development dependencies present, `install.sh` builds the source first. Without them it installs the bundled build in `dist/`. It needs `flock` (util-linux, part of Linux Mint).
 
-- `proposal/`: ready-to-post text and submission guidance.
-- `documentation/`: changelog, architecture, value proposition and test scope.
-- `screenshots/`: sanitized screenshots suitable for a public post.
-- `prototype/`: source files, patches, tests and install/restore tools.
-- `COPYING`: GNU GPL version 2 license text.
+## Develop
+
+Requirements: Node.js 18 or later, npm, Bash, Python 3 and `flock`. Packaging also needs `rsync` and `tar`.
+
+```bash
+npm ci
+npm run validate
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run validate` | The complete gate: types, build, every test and guard |
+| `scripts/check-fast.sh [name]` | Only the simulated tests, in parallel, while editing |
+| `npm run build` | Writes the installable extension to `dist/` |
+| `npm run translations` | Updates the gettext template and checks the catalogs |
+| `npm run benchmark` | Counts simulated work (not FPS) |
+| `npm run package` | Validates and writes source and runtime archives to `releases/` |
+| `scripts/package-spices.sh` | Writes the layout Cinnamon Spices expects |
+
+The source is strict TypeScript, compiled to the plain JavaScript that Cinnamon loads. The lockfile fixes the compiler version. To move to a newer one: `npm update typescript`, then validate again.
+
+## Where things are
+
+| Path | Content |
+| --- | --- |
+| `src/` | TypeScript sources, one file per module |
+| `types/` | Declarations of the Cinnamon APIs used |
+| `assets/` | Metadata, settings schema and widgets, stylesheet, shadow images, files of the Spices page |
+| `po/` | Translations |
+| `runtime/` | Installer, uninstaller, validator and notes that go with the build |
+| `scripts/` | Build, validation, packaging and benchmarks |
+| `tests/` | Simulated and native regression tests |
+| `tools/` | Measurements in a live Cinnamon session |
+| `docs/` | [Documentation](docs/README.md); `docs/history/` keeps old reports |
+| `dist/` | Generated extension; do not edit |
+| `releases/`, `local/` | Archives, and raw measurements of one computer; ignored by Git |
+
+Start with [ARCHITECTURE.md](ARCHITECTURE.md) for the code, [TESTING.md](TESTING.md) for the tests, [docs/TEST-MATRIX.md](docs/TEST-MATRIX.md) for what was tested on which system, and [PERFORMANCE.md](PERFORMANCE.md) for measurements.
+
+## License
+
+[GPL-2.0-or-later](LICENSE): version 2 of the GNU General Public License or, at your option, a later version. `workspace`, `workspacesView`, `windowClone`, `windowOverlay`, `windowContextMenu`, `workspaceSwipe` and `overview` contain code adapted from the Overview of [Cinnamon](https://github.com/linuxmint/cinnamon), by its authors and those of GNOME Shell, under the same license.

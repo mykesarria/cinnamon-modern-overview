@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "legacy",
+    "lib": [
+      "ES2021"
+    ],
+    "strict": true,
+    "alwaysStrict": true,
+    "verbatimModuleSyntax": true,
+    "useDefineForClassFields": false,
+    "useUnknownInCatchVariables": true,
+    "skipLibCheck": false,
+    "removeComments": false,
+    "sourceMap": false,
+    "declaration": false,
+    "rootDir": "src",
+    "outDir": "dist/modern-overview@mykesarria",
+    "noEmitOnError": true,
+    "newLine": "lf",
+    "noUnusedLocals": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "types/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "releases"
+  ]
+}

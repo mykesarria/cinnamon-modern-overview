@@ -755,7 +755,6 @@ function createRuntime(options = {}) {
     const gtkSettings = Object.assign(new Emitter(), {gtk_dnd_drag_threshold:8});
     const gtkContexts = [], gtkStats = {lookups:0, iconLookups:0};
     const iconTheme = Object.assign(new Emitter(), {
-        has_icon(name) { return !!options.availableIcons?.includes(name); },
         lookup_icon(name) {
             gtkStats.iconLookups++;
             return options.availableIcons?.includes(name) ? { name } : null;
@@ -805,10 +804,10 @@ function createRuntime(options = {}) {
             Graphene: {Point: class { constructor({ x = 0, y = 0 } = {}) { this.init(x, y); } init(x,y) {this.x=x;this.y=y;return this;} }},
             GObject,
             Atk: { Role: { PUSH_BUTTON: 42 } },
-            Clutter, St: { ThemeContext: { get_for_stage: () => themeContext }, Widget: Actor, Bin: Actor, BoxLayout: Actor, Button: Actor, Icon, Label, Entry, ScrollView, Adjustment,
+            Clutter, St: { PolicyType: { ALWAYS: 0, AUTOMATIC: 1, NEVER: 2 }, ThemeContext: { get_for_stage: () => themeContext }, Widget: Actor, Bin: Actor, BoxLayout: Actor, Button: Actor, Icon, Label, Entry, ScrollView, Adjustment,
                 Side: { TOP: 0, BOTTOM: 1, LEFT: 2, RIGHT: 3 }, Align: { START: 0, MIDDLE: 1, END: 2 }, IconType: { SYMBOLIC: 0, FULLCOLOR: 1 },
                 ClipboardType: { CLIPBOARD: 0 }, Clipboard: { get_default: () => ({ set_text() {} }) }, TextDirection: { RTL: 1 } },
-            Gtk: { PolicyType: { NEVER: 0, AUTOMATIC: 1 }, DirectionType: { DOWN: 0, UP: 1 }, IconTheme: { get_default: () => iconTheme }, Settings: { get_default: () => gtkSettings },
+            Gtk: { DirectionType: { DOWN: 0, UP: 1 }, IconTheme: { get_default: () => iconTheme }, Settings: { get_default: () => gtkSettings },
                 WidgetPath: options.gtkPalette ? GtkWidgetPath : undefined, StyleContext: GtkContext,
                 Window: {$gtype:'window'}, Entry: {$gtype:'entry'}, TreeView: {$gtype:'treeview'}, StateFlags: {NORMAL:0,SELECTED:4} },
             Pango: { EllipsizeMode: { END: 0, NONE: 1, START: 2 }, WrapMode: { WORD_CHAR: 2 } },

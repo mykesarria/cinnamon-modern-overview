@@ -6,7 +6,6 @@
 
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
-const Gtk = imports.gi.Gtk;
 const Pango = imports.gi.Pango;
 const St = imports.gi.St;
 const Cinnamon = imports.gi.Cinnamon;
@@ -132,8 +131,8 @@ var AppGrid = class AppGrid {
             y_expand: true
         });
         this._scrollView.set_policy(
-            Gtk.PolicyType.NEVER,
-            Gtk.PolicyType.AUTOMATIC
+            St.PolicyType.NEVER,
+            St.PolicyType.AUTOMATIC
         );
         this.actor.add_actor(this._scrollView);
         Theme.bindScrollBar(this._scrollView, 'gridScroll');

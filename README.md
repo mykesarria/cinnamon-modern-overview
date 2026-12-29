@@ -2,7 +2,7 @@
 
 Replaces Cinnamon's Overview with one place to see your windows, open applications and search. For Cinnamon 6.6 and 6.8, on X11 and Wayland, in English, Arabic, French, German, Portuguese and Spanish.
 
-![Windows view](assets/spices/screenshot.png)
+![Windows, applications and search in light and dark themes](assets/spices/screenshot.png)
 
 - [How to use it](assets/spices/README.md): views, keyboard, privacy.
 - [Settings](docs/SETTINGS.md): what each option does, its range and default, and known limits.

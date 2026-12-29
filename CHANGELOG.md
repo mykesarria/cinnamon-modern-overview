@@ -93,6 +93,7 @@ First version meant for publication.
 
 ### Changed
 
+- Fewer warnings of the Cinnamon Spices pattern checker (28 to 17): scroll views use `St.PolicyType`, icons are looked up with `lookup_icon()`, translations are bound to `~/.local/share/locale` without looking for the files, and a file or address that Gio cannot open is logged instead of being tried again with `xdg-open`.
 - The UUID is now `modern-overview@mykesarria`, after the author's present GitHub account; it was `modern-overview@lhosty` in every development build. Cinnamon treats it as another extension: disable and remove the old one first. Its settings can be kept by copying `~/.config/cinnamon/spices/modern-overview@lhosty/modern-overview@lhosty.json` to the same place under the new name. `metadata.json` no longer has a project link, which led to an early prototype.
 - The hidden Windows scene is prepared a few windows per idle instead of in one pass. With 40 windows that pass held the desktop for 150 ms, 1.5 s after any window opened or closed; the longest step is now about 10 ms. An opening halfway through completes the scene itself.
 - Opening Applications no longer throws the prepared Windows scene away. The first switch to Windows adopts it, and an opening that only used Applications leaves nothing to build again.

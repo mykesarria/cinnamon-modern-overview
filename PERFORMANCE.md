@@ -1,6 +1,6 @@
 # Performance
 
-The state of 1.0.0, measured in real Cinnamon sessions in December 2026. Every measurement with its method, the older ones and the experiments that did not help are in [docs/history/PERFORMANCE-UNTIL-1.0.0.md](docs/history/PERFORMANCE-UNTIL-1.0.0.md). The build of 2026-12-28 changed no drawing and was not measured again.
+The state of 1.0.0, measured in real Cinnamon sessions in December 2026. Every measurement with its method, the older ones and the experiments that did not help are in [docs/history/PERFORMANCE-UNTIL-1.0.0.md](docs/history/PERFORMANCE-UNTIL-1.0.0.md). The build of 2026-12-29 was measured against the one before it, alternated, on two of these machines: frames, processor time and memory did not differ beyond the variation between runs.
 
 ## Frames
 

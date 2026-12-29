@@ -195,10 +195,9 @@ var SearchResults = class SearchResults {
             x_expand: true,
             y_expand: true
         });
-        let Gtk = imports.gi.Gtk;
         this._scrollView.set_policy(
-            Gtk.PolicyType.NEVER,
-            Gtk.PolicyType.AUTOMATIC
+            St.PolicyType.NEVER,
+            St.PolicyType.AUTOMATIC
         );
         this._card.add_actor(this._scrollView);
         Theme.bindScrollBar(this._scrollView, 'cardScroll');

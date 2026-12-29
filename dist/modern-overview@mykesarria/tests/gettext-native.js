@@ -4,12 +4,14 @@ const source = imports.byteArray.toString(GLib.file_get_contents(ARGV[0] + '/con
 const environment = {
     gi: {
         Clutter: { AnimationMode: {} },
-        GLib: { get_home_dir: () => ARGV[2], file_test: GLib.file_test, FileTest: GLib.FileTest }
+        GLib: { get_home_dir: () => ARGV[1] }
     },
     gettext: imports.gettext
 };
 const adapter = new Function('imports', source + '\nreturn {initTranslations, translate};')(environment);
-adapter.initTranslations({path: ARGV[1]});
+adapter.initTranslations();
+if (!imports.gettext.dgettext('modern-overview@mykesarria', ''))
+    throw new Error('the header of the catalog tells that it exists');
 const keys = [
     'Applications', 'Files', 'Window %d',
     'Panel shortcut', 'Show Applications button on the panel',

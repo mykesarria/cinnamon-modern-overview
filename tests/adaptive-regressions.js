@@ -289,16 +289,13 @@ test('RTL app navigation follows visual left/right and still reaches the full ca
     r.finish();
 });
 
-test('gettext supports bundled and Spices catalog paths and falls back to Cinnamon strings', () => {
-    const manualPath = '/test path/extensions/modern-overview@mykesarria';
-    const r = setup({ existingFiles: [manualPath + '/locale'], translations: { Applications: 'Aplicativos' },
+test('gettext uses the locale folder of the user, as Spices does, and falls back to Cinnamon strings', () => {
+    const r = setup({ translations: { Applications: 'Aplicativos' },
         coreTranslations: { Restore: 'Restaurar' } });
     const bindings = [];
     r.imports.gettext.bindtextdomain = (domain, directory) => bindings.push([domain, directory]);
-    r.modules.extension.init({path: manualPath});
-    r.modules.extension.init({path: '/spices/modern-overview@mykesarria'});
-    assert.deepEqual(bindings, [['modern-overview@mykesarria', manualPath + '/locale'],
-        ['modern-overview@mykesarria', '/test-home/.local/share/locale']]);
+    r.modules.extension.init({path: '/test path/extensions/modern-overview@mykesarria'});
+    assert.deepEqual(bindings, [['modern-overview@mykesarria', '/test-home/.local/share/locale']]);
     assert.equal(A.symbol(r, 'translate')('Applications'), 'Aplicativos');
     assert.equal(A.symbol(r, 'translate')('Restore'), 'Restaurar');
     assert.equal(A.symbol(r, 'translate')('Unknown message'), 'Unknown message');

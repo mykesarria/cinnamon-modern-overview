@@ -62,19 +62,19 @@ type ContextMenuEntry = import('./appContextMenu').ContextMenuEntry;
 // Finding the default application reads the file's type; on a slow disk or a
 // network folder that must not hold the compositor.
 function _launchUri(uri: string) {
-    // A URI never starts with "-", which xdg-open would take for an option.
-    const fallback = () => { imports.misc.util.spawn(['xdg-open', uri]); };
+    const failed = (error: unknown) => global.logWarning('Modern Overview: could not open ' +
+        uri.split(':')[0] + ' address: ' + String(error));
     try {
         const context = global.create_app_launch_context();
         if (Gio.AppInfo?.launch_default_for_uri_async && Gio.AppInfo.launch_default_for_uri_finish) {
             Gio.AppInfo.launch_default_for_uri_async(uri, context, null, (_source, result) => {
-                try { Gio.AppInfo?.launch_default_for_uri_finish?.(result); } catch (e) { fallback(); }
+                try { Gio.AppInfo?.launch_default_for_uri_finish?.(result); } catch (e) { failed(e); }
             });
         } else {
             Gio.app_info_launch_default_for_uri(uri, context);
         }
     } catch (e) {
-        fallback();
+        failed(e);
     }
 }
 

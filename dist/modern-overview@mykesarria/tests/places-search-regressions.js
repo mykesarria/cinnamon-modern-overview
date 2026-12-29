@@ -177,11 +177,13 @@ test('an own catalog keeps translations equal to English instead of borrowing Ci
     for (const shipped of [true, false]) {
         const r = createRuntime({ coreTranslations: { Downloads: 'Transferências' } });
         const { GLib } = r.imports.gi;
-        GLib.get_language_names = () => ['pt_BR.UTF-8', 'pt_BR', 'pt', 'C'];
-        const fileTest = GLib.file_test;
-        GLib.file_test = value => /\/locale$/.test(value) ||
-            (shipped && value.endsWith('/pt_BR/LC_MESSAGES/modern-overview@mykesarria.mo')) || fileTest(value);
-        A.symbol(r, 'initTranslations')({ path: '/ext' });
+        GLib.file_test = () => { throw new Error('no disk access'); };
+        const { gettext } = r.imports, bound = [], dgettext = gettext.dgettext;
+        gettext.bindtextdomain = (...args) => bound.push(args);
+        // gettext gives the header of the catalog for the empty message.
+        gettext.dgettext = (domain, message) => message ? dgettext(domain, message) : shipped ? 'Language: pt_BR' : '';
+        A.symbol(r, 'initTranslations')();
+        assert.deepEqual(bound.map(args => [...args]), [['modern-overview@mykesarria', '/test-home/.local/share/locale']]);
         assert.equal(A.symbol(r, 'translate')('Downloads'), shipped ? 'Downloads' : 'Transferências',
             shipped ? 'pt_BR "Downloads" stays' : 'no catalog: reuse Cinnamon');
     }
@@ -503,7 +505,7 @@ test('Properties falls back to the folder, and Open with reads the type of an ex
     r.finish();
 });
 
-test('files and web results open without holding the compositor, and fall back to a working xdg-open', () => {
+test('files and web results open without holding the compositor, and a failure is only logged', () => {
     const r = setup();
     const { Gio } = r.imports.gi;
     const started = [], spawned = [];
@@ -521,11 +523,10 @@ test('files and web results open without holding the compositor, and fall back t
     assert.deepEqual(spawned, []);
     fails = true;
     open(file());
-    // xdg-open has no "--" separator and rejects it as an option.
-    assert.equal(spawned.length, 1);
-    assert.equal(spawned[0].length, 2);
-    assert.equal(spawned[0][0], 'xdg-open');
-    assert.match(spawned[0][1], /^file:\/\//);
+    assert.equal(started.length, 2);
+    assert.deepEqual(spawned, [], 'xdg-open would ask Gio again');
+    assert.equal(r.errors.length, 1);
+    assert.match(r.errors.pop(), /could not open file address: Error: no application/);
     r.finish();
 });
 

@@ -25,7 +25,7 @@ The extension takes **colors and icons** from the desktop theme, never shapes. B
 
 English is the source language. Complete catalogs: `ar`, `de`, `es`, `fr`, `pt` and `pt_BR`. The session decides the language; a message without a translation falls back to Cinnamon's catalog and then to English. Names and descriptions of applications come from their own files.
 
-`constants.initTranslations()` binds the domain `modern-overview@mykesarria` to the `locale/` folder of the extension or, when installed from Cinnamon Spices, to `~/.local/share/locale`. It never changes Cinnamon's own text domain.
+`constants.initTranslations()` binds the domain `modern-overview@mykesarria` to `~/.local/share/locale`, where Cinnamon Spices compiles the catalogs and `install.sh` copies them. It never changes Cinnamon's own text domain.
 
 To add or update a translation:
 

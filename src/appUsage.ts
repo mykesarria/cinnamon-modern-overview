@@ -47,8 +47,7 @@ let _usageLastFocusApp: string | null = null;
 let _usageSignals: Array<[CMO.SignalEmitter<never>, number]> = [];
 
 function _usagePath() {
-    const cache = GLib.get_user_cache_dir?.() || GLib.get_home_dir() + '/.cache';
-    return cache + '/modern-overview@mykesarria/app-usage.json';
+    return GLib.get_user_cache_dir() + '/modern-overview@mykesarria/app-usage.json';
 }
 
 function _usageNow() {

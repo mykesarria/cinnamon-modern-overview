@@ -94,13 +94,10 @@ if '--native' in sys.argv:
     fixture = pathlib.Path(__file__).with_name('gettext-native.js')
     with tempfile.TemporaryDirectory(prefix='cmo-spices-gettext-') as temporary:
         spice_home = pathlib.Path(temporary)
-        spice_root = spice_home / '.local/share/cinnamon/extensions/modern-overview@mykesarria'
-        spice_root.mkdir(parents=True)
         shutil.copytree(ROOT / 'locale', spice_home / '.local/share/locale')
         for language, expected in EXPECTED.items():
-            for installed in (ROOT, spice_root):
-                result = subprocess.check_output([native_engine, str(fixture), str(ROOT), str(installed), temporary],
-                    env={**os.environ, 'LANGUAGE': language, 'LC_ALL': native_locale}, text=True)
-                assert json.loads(result) == expected, (language, installed, result)
+            result = subprocess.check_output([native_engine, str(fixture), str(ROOT), temporary],
+                env={**os.environ, 'LANGUAGE': language, 'LC_ALL': native_locale}, text=True)
+            assert json.loads(result) == expected, (language, result)
 print('Packaged gettext catalogs: PASS (6 languages; settings + panel launcher' +
-      ('; native lookup for bundled and Spices locations' if '--native' in sys.argv else '') + ')')
+      ('; native lookup in the locale folder of the user' if '--native' in sys.argv else '') + ')')

@@ -11,7 +11,7 @@ Version 1.0.0 was submitted on 2026-12-29: [pull request 1312](https://github.co
 
 The layout holds the generated JavaScript, which keeps the comments of the TypeScript sources, and leaves out what the review rejects or does not need: compiled translations, shell scripts, tests and developer documents. Spices compiles `po/` itself; `constants.initTranslations()` then binds `~/.local/share/locale`.
 
-`assets/spices/` has the files only the website uses: `README.md`, `screenshot.png` (Windows view, taken in an isolated session) and `icon.png` (drawn by `scripts/spices-icon.py`).
+`assets/spices/` has the files only the website uses: `README.md`, `screenshot.png` (windows, applications and search in four Mint-Y themes, taken in isolated sessions with sample files and wallpapers under the Unsplash license) and `icon.png` (drawn by `scripts/spices-icon.py`).
 
 ## What a reviewer will ask about
 
@@ -20,8 +20,8 @@ The review guide is `.github/copilot-instructions.md` in that repository.
 | Point | Here |
 | --- | --- |
 | Overrides of Cinnamon | `overviewBridge.ts` and `panelBridge.ts` only; both restore the original descriptors on `disable()`, and leave a hook that another extension put on top in place. `workspacesView.ts` holds `global.sync_pointer` back for the 160 ms of a workspace crossfade during an X11 window drag and calls it once afterwards. |
-| Synchronous I/O | None while typing or painting. Left: `file_set_contents` for the usage history when the extension is disabled, a one-file delete when that option is turned off, and `file_test` for the translation folder at load and for a custom launcher icon. |
-| Programs started | `xlet-settings`, `xdg-open` (fallback), the terminal and calculators, always as argument lists. |
+| Synchronous I/O | None while typing or painting. Left: `file_set_contents` for the usage history when the extension is disabled, a one-file delete when that option is turned off, and one `file_test` for a custom launcher icon. |
+| Programs started | `xlet-settings`, the terminal and calculators, always as argument lists. |
 | Network | None. The web result opens the browser when it is chosen. |
 | Data written | `~/.cache/modern-overview@mykesarria/app-usage.json`, removed with its option and by `uninstall.sh`. |
 | Lock screen | Only `Main.screensaverController.active` is read, so that nothing opens over it. |
@@ -35,10 +35,7 @@ The bot of the repository lists these patterns. None blocks the pull request.
 | Pattern | Why it stays |
 | --- | --- |
 | `~/.local/share` | Cinnamon's `Spices.py` installs the translations in `~/.local/share/locale`, whatever `XDG_DATA_HOME` says. |
-| `.cache` | Only the fallback of `GLib.get_user_cache_dir()`. |
 | `Meta.BackgroundActor`, `Meta.X11BackgroundActor` | For Cinnamon 6.6, after checking that they exist; `Meta.create_background_for_monitor` is used where Muffin has it. |
 | `Gtk.StyleContext`, `Gtk.WidgetPath`, `Gtk.StateFlags` | The only way to read the colors of the GTK theme, so Overview follows it. |
-| `Gtk.PolicyType` | The type `St.ScrollView.set_policy` takes. |
 | `Meta.disable_unredirect_for_display` | Overview has to be painted over a full-screen window. Always paired with the call that enables it again. |
-| `xdg-open` | Fallback when the default application cannot be launched through Gio. |
-| `has_icon` | Chooses between icon names of the theme. |
+| `file_test` | One check for a custom launcher icon, so that a deleted file does not leave the shortcut without an icon. |

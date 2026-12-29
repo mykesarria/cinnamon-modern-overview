@@ -119,7 +119,7 @@ Workspace monitors coalesce resize layout requests and own their cancellation. B
 
 ## Build publication
 
-`constants.ts` binds the extension gettext domain using the metadata installation path. English message IDs fall back to Cinnamon's shared vocabulary and then the original message. `po/` is the translation source; `scripts/translations.py` checks the template, placeholders and compiled GNU MO lookup before staged publication. Installation also copies only this domain's catalogs into the user's locale tree for Cinnamon's metadata UI.
+`constants.ts` binds the extension gettext domain to `~/.local/share/locale`. English message IDs fall back to Cinnamon's shared vocabulary and then the original message. `po/` is the translation source; `scripts/translations.py` checks the template, placeholders and compiled GNU MO lookup before staged publication. Installation also copies only this domain's catalogs into the user's locale tree, for the extension itself and for Cinnamon's metadata UI.
 
 Overview owns one coalesced monitor/theme layout callback. It settles interrupted view transitions, retains query/focus and defers monitor reconstruction until window DND ends. The Grid computes columns from theme insets, scrollbar width, UI scale and label measurement, while keeping its viewport mounting policy. A dedicated `theme.ts` adapter resolves colors from GTK window, entry and selected-row contexts, with invisible Cinnamon probes as fallback. Private `.cmo-*` CSS owns visible structure, fonts, borders and selection shapes. Coalesced GTK/Cinnamon callbacks update live color bindings and are disconnected on disable. See [ADAPTABILITY.md](docs/ADAPTABILITY.md) for the theme rules.
 

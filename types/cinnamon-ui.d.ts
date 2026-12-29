@@ -615,6 +615,7 @@ declare namespace CMO {
         Label: NativeActorConstructor<Label>;
         Entry: NativeActorConstructor<Entry>;
         ScrollView: NativeActorConstructor<ScrollView>;
+        PolicyType: { AUTOMATIC: number; NEVER: number };
         Adjustment: new (properties: Record<string, unknown>) => Adjustment;
         Side: { TOP: number; BOTTOM: number; LEFT: number; RIGHT: number };
         IconType: { FULLCOLOR: number; SYMBOLIC: number };
@@ -670,7 +671,6 @@ declare namespace CMO {
         gtk_dnd_drag_threshold: number;
     }
     interface GtkIconTheme extends SignalEmitter {
-        has_icon(name: string): boolean;
         lookup_icon(name: string, size: number, flags: number): unknown | null;
     }
     interface GtkModule {
@@ -679,7 +679,6 @@ declare namespace CMO {
         Window: { $gtype: unknown }; Entry: { $gtype: unknown }; TreeView: { $gtype: unknown };
         StateFlags: { NORMAL: number; SELECTED: number };
         DirectionType: { UP: number; DOWN: number };
-        PolicyType: { AUTOMATIC: number; NEVER: number };
         IconTheme: { get_default(): GtkIconTheme | null };
         Settings: { get_default(): GtkSettings | null };
     }
@@ -779,7 +778,7 @@ declare namespace CMO {
         UserDirectory: { DIRECTORY_DESKTOP: number; DIRECTORY_DOCUMENTS: number; DIRECTORY_DOWNLOAD: number; DIRECTORY_MUSIC: number; DIRECTORY_PICTURES: number; DIRECTORY_VIDEOS: number };
         get_home_dir(): string;
         get_user_config_dir?(): string;
-        get_user_cache_dir?(): string;
+        get_user_cache_dir(): string;
         spawn_async?(workingDirectory: string | null, argv: string[], envp: string[] | null, flags: number, childSetup: null): [boolean, number];
         SpawnFlags?: { SEARCH_PATH: number };
         Variant?: new (signature: string, value: unknown) => unknown;
@@ -788,7 +787,6 @@ declare namespace CMO {
         mkdir_with_parents?(path: string, mode: number): number;
         file_set_contents?(path: string, contents: string | Uint8Array): boolean;
         Bytes?: new (data: Uint8Array) => unknown;
-        get_language_names?(): string[];
         get_user_special_dir(directory: number): string | null;
         path_get_basename(path: string): string;
         path_is_absolute(path: string): boolean;

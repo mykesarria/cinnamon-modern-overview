@@ -61,6 +61,10 @@ The source is strict TypeScript, compiled to the plain JavaScript that Cinnamon 
 
 Start with [ARCHITECTURE.md](ARCHITECTURE.md) for the code, [TESTING.md](TESTING.md) for the tests, [docs/TEST-MATRIX.md](docs/TEST-MATRIX.md) for what was tested on which system, and [PERFORMANCE.md](PERFORMANCE.md) for measurements.
 
+## Contact
+
+Found a bug or have a suggestion? Open an [issue](https://github.com/mykesarria/cinnamon-modern-overview/issues) or write to [mykesarria@gmail.com](mailto:mykesarria@gmail.com). For a bug, please say which version of Cinnamon you use, whether the session is X11 or Wayland, and how to make it happen. English and Portuguese are both fine.
+
 ## License
 
 [GPL-2.0-or-later](LICENSE): version 2 of the GNU General Public License or, at your option, a later version. `workspace`, `workspacesView`, `windowClone`, `windowOverlay`, `windowContextMenu`, `workspaceSwipe` and `overview` contain code adapted from the Overview of [Cinnamon](https://github.com/linuxmint/cinnamon), by its authors and those of GNOME Shell, under the same license.

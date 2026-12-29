@@ -19,7 +19,7 @@ mkdir -p "$TMP/$SRC_NAME" "$TMP/$RUN_NAME"
 (
   cd "$ROOT/dist/$UUID"
   shopt -s nullglob
-  rsync -aR --no-links *.{js,json,css,py,sh,md} tests/*.{js,py,sh} \
+  rsync -aR --no-links *.{js,json,css,py,sh,md} shadows/*.png tests/*.{js,py,sh} \
     locale/*/LC_MESSAGES/"$UUID.mo" "$TMP/$RUN_NAME/"
 )
 (

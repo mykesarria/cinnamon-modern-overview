@@ -228,6 +228,17 @@ exec /bin/mv "$@"
                 self.assertFalse(any({'__pycache__', 'local', 'benchmarks', '.aws', 'private'} & set(Path(name).parts) or
                                      name.endswith(('.pyc', '.pyo', '.zip', '.tar.xz', 'unsafe-link.js',
                                                     'modern-overview-diagnostics-test.txt')) for name in names))
+        # What people download has to install as it is.
+        for archive in archives:
+            with self.subTest(install=archive.name):
+                opened = self.task / ('opened-' + archive.name)
+                shutil.unpack_archive(archive, opened)
+                shutil.rmtree(self.destination, ignore_errors=True)
+                result = subprocess.run(['bash', str(next(opened.iterdir()) / 'install.sh')], env=self.env,
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(sorted(path.name for path in (self.destination / 'shadows').iterdir()),
+                                 sorted(path.name for path in (ROOT / 'assets/shadows').iterdir()))
 
 
 if __name__ == '__main__':

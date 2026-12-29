@@ -17,6 +17,7 @@ First version meant for publication.
 ### Fixed
 
 - The copy that the `test-spice` script of Cinnamon Spices installs, whose UUID starts with `devtest-`, loads and finds its settings on Cinnamon 6.8. It stopped with "No JS module".
+- The archives of `npm run package` install as they are. The shadow images were missing from the extension inside them, and `install.sh` refused it.
 - The source archive builds by itself. The shadow images, the files of the Spices page and the measuring tools were missing from it.
 - The calculator reads thousands separators: `1,234.56`, `1.234,56` and `1,234,567` work in every language, and a lone `1,000` or `1.000` is read the way the session language writes numbers. `1,000*2` gave 2.
 - Disabling the extension keeps what another extension changed in the panels after it. Its hooks were erased.

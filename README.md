@@ -10,6 +10,22 @@ Replaces Cinnamon's Overview with one place to see your windows, open applicatio
 
 The project began as work to improve Cinnamon's own Overview and later became an extension. That is why seven modules still contain code adapted from it (see [License](#license)).
 
+## See it
+
+**Windows**: everything that is open, side by side. Click one to go to it.
+
+![Opening the Overview and choosing a window](https://raw.githubusercontent.com/mykesarria/cinnamon-modern-overview/main/docs/images/open.gif)
+
+**Applications**: a grid of everything installed.
+
+![Opening the application grid and scrolling it](https://raw.githubusercontent.com/mykesarria/cinnamon-modern-overview/main/docs/images/apps.gif)
+
+**Search**: applications, files, calculations and the web, from the first letter.
+
+![Searching for "cal" and calculating 125*4](https://raw.githubusercontent.com/mykesarria/cinnamon-modern-overview/main/docs/images/search.gif)
+
+The recordings were made slowly and play at normal speed, with sample files.
+
 ## Install
 
 The extension is [in review for Cinnamon Spices](https://github.com/linuxmint/cinnamon-spices-extensions/pull/1312). Until it is there, install it from this repository:
@@ -31,7 +47,7 @@ Version 1.0.0 was tested in real sessions of:
 | System | Cinnamon | Session | Graphics |
 | --- | --- | --- | --- |
 | Linux Mint 27 | 6.8.7 | X11 and Wayland, one and two monitors | Intel |
-| Linux Mint 27 | 6.8.7 | X11 | AMD |
+| Linux Mint 27 | 6.8.7 | X11 and Wayland | AMD |
 | Linux Mint 22.3 | 6.6.9 | X11 | AMD, and NVIDIA with nouveau |
 | LMDE 7 | 6.6.9 | X11, one and two monitors | Intel |
 

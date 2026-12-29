@@ -22,6 +22,23 @@ Then enable **Modern Overview** in System Settings → Extensions. The installat
 
 With the development dependencies present, `install.sh` builds the source first. Without them it installs the bundled build in `dist/`. It needs `flock` (util-linux, part of Linux Mint).
 
+## History and testing
+
+The project began in July 2026 as a [prototype](https://github.com/mykesarria/cinnamon-modern-overview/tree/prototype-2026-07) that patched Cinnamon's own files, and was then rewritten as an extension. That work was done without Git, so the source of 1.0.0 arrived here in a single commit on 2026-12-29. What happened in between is written down in the [changelog](CHANGELOG.md), version by version since September, and in the [reports of the time](docs/history/README.md).
+
+Version 1.0.0 was tested in real sessions of:
+
+| System | Cinnamon | Session | Graphics |
+| --- | --- | --- | --- |
+| Linux Mint 27 | 6.8.7 | X11 and Wayland, one and two monitors | Intel |
+| Linux Mint 27 | 6.8.7 | X11 | AMD |
+| Linux Mint 22.3 | 6.6.9 | X11 | AMD, and NVIDIA with nouveau |
+| LMDE 7 | 6.6.9 | X11, one and two monitors | Intel |
+
+Those runs cover everyday use, random input, switching the extension off and on, and frame times. Automated tests run with `npm run validate`.
+
+Not tested yet: NVIDIA's proprietary driver, screens above 60 Hz, and two monitors on AMD. Cinnamon 6.6 on Wayland was only tried in a nested session. The [test matrix](docs/TEST-MATRIX.md) has the details.
+
 ## Develop
 
 Requirements: Node.js 18 or later, npm, Bash, Python 3 and `flock`. Packaging also needs `rsync` and `tar`.

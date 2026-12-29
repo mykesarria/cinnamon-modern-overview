@@ -6,7 +6,7 @@ From `0.20.0-alpha.52` onward, project versions follow [Semantic Versioning 2.0.
 
 Paths under `benchmarks/` name raw measurements that are not published. `TESTING.md` and `PERFORMANCE.md` sections cited by entries of 2026 are in `docs/history/`.
 
-## [1.0.0] - 2026-12-23
+## [1.0.0] - 2026-12-29
 
 First version meant for publication.
 
